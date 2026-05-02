@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Now</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon-32x32.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@300;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+     
+    <!-- HEADER -->
+<header>
+    <div class="logo">
+        <img src="./assets/images/logo.svg" alt="">
+    </div>
+
+    <!-- Units Dropdown -->
+     <div class="units-dropdown">
+        <button class="units-btn" id="units-btn" aria-expanded="false">
+            <img src="./assets/images/icon-units.svg" alt="" aria-hidden="true">
+            Units
+            <img src="./assets/images/icon-dropdown.svg" alt="" aria-hidden="true">
+        </button>
+        <div class="units-menu hidden" id="units-menu">
+             <button class="units-switch-btn" id="units-switch-btn">Switch to Imperial</button>
+             <p class="units-label">Temperature</p>
+             <button class="units-option active" data-unit="temp" data-value="celsius">Celsius (°C) <img src="./assets/images/icon-checkmark.svg" alt="selected"></button>
+             <button class="units-option" data-unit="temp" data-value="fahrenheit"> Fahrenheit (°F)  </button>
+             <p class="units-label"> Wind Speed</p>
+             <button class="units-option active" data-unit="wind" data-value="kmh"> Km/h <img src="./assets/images/icon-checkmark.svg" alt="selected"></button>
+             <button class="units-option" data-unit="wind" data-value="mph"> mph</button>
+             <p class="units-label">Precipitation</p>
+             <button class="units-option active" data-unit="precip" data-value="mm" > Millimeters (mm) <img src="./assets/images/icon-checkmark.svg" alt="selected"></button>
+             <button class="units-option" data-unit="precip" data-value="in">Inches (in)</button>
+        </div>
+     </div>
+</header>
+
+<!-- MAIN -->
+
+<main class="main">
+    <!-- Hero / Search -->
+
+    <section class="hero">
+        <h1 class="hero__title">How's the sky looking today?</h1>
+        <div class="search-bar">
+            <img src="./assets/images/icon-search.svg" alt="" aria-hidden="true">
+            <input type="text" id="search-input" class="search-input" placeholder="Search for a place..." autocomplete="off">
+            <button class="search-btn" id="search-btn">Search</button>
+        </div>
+        <!-- search suggestion dropdown -->
+         <ul class="search-suggestions hidden" id="search-suggestions" role="listbox"></ul>
+    </section>
+      <!-- APP STATES: (only one visible at a time) -->
+
+      <!-- Empty / default state: nothing shown -->
+
+      <!-- No results state -->
+       <p class="state-message hidden" id="state-no-results"> No search result found!</p>
+
+       <!-- API error state -->
+        <div class="state-error hidden" id="state-error">
+            <img src="./assets/images/icon-error.svg" alt="">
+            <h2>Something went wrong</h2>
+            <p>We couldn't connect to the server (API error). Please try again in a few moments</p>
+            <button class="retry-btn" id="retry-btn">
+                <img src="./assets/images/icon-retry.svg" aria-hidden="true" alt="">
+                Retry
+            </button>
+        </div>
+
+        <!-- WEATHER CONTENT(loading + loaded share this layout) -->
+         <div class="weather-content hidden" id="weather-content">
+            <div class="weather-left">
+                <!-- Today card -->
+            <div class="today-card" id="today-card">
+                <!-- Loading state shown inside here -->
+                 <div class="loading-indicator hidden" id="loading-indicator">
+                    <img src="./assets/images/icon-loading.svg" alt="Loading...">
+                    <p>Loading...</p>
+                 </div>
+                 <!-- Actual content -->
+                  <div class="today-info" id="today-info">
+                        <div class="today-info__left">
+                            <h2 id="city-name">-</h2>
+                            <p id="city-date"></p>
+                        </div>
+                        <div class="today-info__right">
+                            <img src="" alt="" id="weather-icon">
+                            <span id="temperature" class="temperature">-</span>
+                        </div>
+                  </div>
+            </div>
+            <!-- Stats row -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <p class="stats-label">Feels like</p>
+                    <p class="stats-value" id="feels-like">-</p>
+                </div>
+                 <div class="stat-card">
+                    <p class="stats-label">Humidity</p>
+                    <p class="stats-value" id="humidity">-</p>
+                </div>
+                 <div class="stat-card">
+                    <p class="stats-label">Wind</p>
+                    <p class="stats-value" id="wind">-</p>
+                </div>
+                 <div class="stat-card">
+                    <p class="stats-label">Precipitation</p>
+                    <p class="stats-value" id="precipitation">-</p>
+                </div>
+                
+
+            </div>
+            <section class="daily-forecast">
+                <h3>Daily forecast</h3>
+                <ul class="daily-list" id="daily-list"></ul>
+            </section>
+
+        </div>
+
+        <!-- Hourly forecast -->
+         <aside class="hourly-forecast">
+            <div class="hourly-forecast__header">
+                <h3>Hourly forecast</h3>
+                <div class="day-selector">
+                    <button class="day-selector__btn" id="day-selector__btn" aria-expanded="false">
+                        <span id="selected-day">-</span>
+                        <img src="./assets/images/icon-dropdown.svg" aria-hidden="true" alt="">
+                    </button>
+                    <ul class="day-selector__menu hidden" id="day-selector__menu" role="listbox"></ul>
+                </div>
+            </div>
+            <ul class="hourly-list" id="hourly-list"></ul>
+         </aside>
+
+
+        </div>
+<!-- End weather content -->
+
+
+</main>
+<script src="./js/utilities.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/app.js"></script>
+
+</body>
+</html>
